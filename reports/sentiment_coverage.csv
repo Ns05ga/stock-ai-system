@@ -1,0 +1,11 @@
+ticker,sentiment_rows,matched_feature_dates,usable_next_day_targets
+AAPL,6,4,3
+MSFT,4,2,1
+GOOGL,4,2,1
+AMZN,4,2,1
+NVDA,2,0,0
+META,5,3,2
+JPM,10,8,7
+JNJ,14,11,10
+XOM,21,18,17
+WMT,11,9,8

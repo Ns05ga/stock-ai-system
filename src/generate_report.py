@@ -39,6 +39,8 @@ CSV_FILES = {
     "eda": REPORTS / "eda_summary.csv",
     "data_quality": REPORTS / "data_quality_report.csv",
     "sentiment": REPORTS / "sentiment_summary.csv",
+    "gradient_descent": REPORTS / "gradient_descent_comparison.csv",
+    "sentiment_impact": REPORTS / "sentiment_impact_results.csv",
     "portfolio": REPORTS / "portfolio_backtest_metrics.csv",
     "weights": REPORTS / "optimal_portfolio_weights.csv",
     "recommendations": REPORTS / "stock_recommendations.csv",
@@ -843,6 +845,38 @@ add_body(
 )
 
 story.append(PageBreak())
+
+# 9A. EXPERIMENTAL ANALYSIS
+story.append(PageBreak())
+add_title("Experimental Analysis")
+
+add_body(
+    "A manual batch gradient descent experiment was conducted and compared "
+    "with Scikit-learn Ordinary Least Squares regression. Both methods "
+    "produced nearly identical test results across the selected stocks, "
+    "confirming that the manual implementation closely matches the "
+    "standard regression solution. However, test R2 values were mostly "
+    "negative or close to zero, indicating limited predictive power "
+    "for next-day stock returns."
+)
+
+add_body(
+    "A sentiment impact experiment was also conducted to evaluate whether "
+    "news sentiment improves next-day stock return prediction. The experiment "
+    "could not produce reliable comparative results because the matched "
+    "sentiment and technical feature dataset contained insufficient samples "
+    "for the required training and testing splits. Therefore, no claim is "
+    "made that sentiment improves predictive performance. More historical "
+    "news coverage and larger matched datasets are required."
+)
+
+if DATA.get("gradient_descent") is not None:
+    add_body("Manual Gradient Descent vs Scikit-learn OLS Results:")
+    add_table(DATA["gradient_descent"], max_rows=12, max_cols=6)
+
+if DATA.get("sentiment_impact") is not None:
+    add_body("Sentiment Impact Experiment Data Coverage:")
+    add_table(DATA["sentiment_impact"], max_rows=10, max_cols=5)
 
 
 # ============================================================
