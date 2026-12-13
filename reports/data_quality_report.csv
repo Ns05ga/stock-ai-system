@@ -1,0 +1,12 @@
+ticker,rows_in,rows_out,duplicate_dates_removed,price_gaps_filled,missing_volume_filled,ohlc_invariant_violations,outliers_flagged
+AAPL,2751,2751,0,0,0,0,0
+AMZN,2751,2751,0,0,0,0,4
+GOOGL,2751,2751,0,0,0,0,3
+JNJ,2751,2751,0,0,0,0,4
+JPM,2751,2751,0,0,0,0,4
+META,2751,2751,0,0,0,0,7
+MSFT,2751,2751,0,0,0,0,3
+NVDA,2751,2751,0,0,0,0,7
+SPY,2751,2751,0,0,0,0,4
+WMT,2751,2751,0,0,0,0,10
+XOM,2751,2751,0,0,0,0,1

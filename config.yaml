@@ -1,0 +1,44 @@
+
+project:
+  name: AI-Based Stock Market Prediction and Portfolio Optimization System
+  random_seed: 42
+
+data:
+  start_date: "2016-01-01"
+  end_date: null
+  benchmark: "SPY"
+
+  tickers:
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+    - NVDA
+    - META
+    - JPM
+    - JNJ
+    - XOM
+    - WMT
+
+  interval: "1d"
+
+features:
+  sequence_length: 60
+
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+portfolio:
+  risk_free_rate: 0.04
+  max_asset_weight: 0.30
+
+sentiment:
+  model_name: "ProsusAI/finbert"
+
+recommendation:
+  forecast_weight: 0.50
+  sentiment_weight: 0.30
+  risk_weight: 0.20
+  rebalance_band: 0.05
